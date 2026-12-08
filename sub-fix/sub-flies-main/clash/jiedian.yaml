@@ -1,130 +1,134 @@
 proxies:
-  # 1. 香港 DR (VLESS + WS + TLS / Cloudflare 优选 IP)
-  - name: "香港 DR"
-    type: vless
-    server: 104.18.39.209
-    port: 2096
-    uuid: 845b136b-a537-441a-9218-f9064c9ee99b
-    udp: true
-    tls: true
-    servername: cfs.drzp.qzz.io
-    client-fingerprint: random
-    network: ws
-    ws-opts:
-      path: "/?ed=2560"
-      headers:
-        Host: cfs.drzp.qzz.io
-
-  # 2. 香港 GT (VLESS + WS + TLS / Cloudflare 优选 IP)
+  # 1. 香港 GT (VLESS + WS + TLS)
   - name: "香港 GT"
     type: vless
-    server: 104.18.39.209
+    server: cmcc.csgo00.eu.cc
     port: 8443
     uuid: 79a95971-a99c-4f4c-b2c8-d67bafc09a5b
     udp: true
     tls: true
-    servername: csgo.666014.xyz
+    servername: hk.frankgoing.dpdns.org
     client-fingerprint: random
     network: ws
     ws-opts:
       path: "/?ed=2560"
       headers:
-        Host: csgo.666014.xyz
+        Host: hk.frankgoing.dpdns.org
 
-  # 3. 台湾 GCP (VLESS + TCP + REALITY + Vision)
-  - name: "台湾 GCP"
+  # 2. 台湾 (VLESS + TCP + REALITY + Vision)
+  - name: "台湾"
     type: vless
     server: tw.666014.xyz
-    port: 26058
-    uuid: cc4aa689-5272-41b8-9c2a-1a17f9708739
+    port: 27036
+    uuid: 7d076e9d-9486-447b-8b7c-fec9df214d51
     udp: true
     flow: xtls-rprx-vision
     tls: true
+    network: tcp
     reality-opts:
-      public-key: VGjlY00_jEif52zQK78rnIg3wGujRDfaL23o1A0AKhM
-      short-id: "9ccf3861b92c"
-    servername: www.cloudflare.com
+      public-key: AagMHaQgwa_mZnsKw1GOJhqtqY5xepqPTrJA8zzr1iQ
+      short-id: "3c5a4aecf88652"
+    servername: eu-images.shop.samsung.com
     client-fingerprint: chrome
 
-  # 4. 新加坡 NAT (VLESS + WS + TLS)
+  # 3. 新加坡 NAT (VLESS + WS + TLS)
   - name: "新加坡 NAT"
     type: vless
     server: 104.18.39.209
-    port: 2096
-    uuid: 86de080d-e4fc-4351-9190-c03dd56a1187
+    port: 2053
+    uuid: 6be8b6a4-100a-43b9-94cb-04f5fbf25d7e
     udp: true
     tls: true
     servername: sg.666014.xyz
+    client-fingerprint: chrome
+    alpn:
+      - http/1.1
     network: ws
     ws-opts:
-      path: "/"
+      path: "/dbxdfncbhm"
       headers:
         Host: sg.666014.xyz
 
-  # 5. 洛杉矶dmit (VLESS + TCP + REALITY + Vision)
-  - name: "洛杉矶dmit"
+  # 4. 洛杉矶 NAT (VLESS + WS + TLS)
+  - name: "洛杉矶 NAT"
     type: vless
-    server: dmit.666014.xyz
-    port: 52615
-    uuid: 5c120388-0af8-4e80-8f90-908f8e894c63
+    server: cmcc.csgo00.eu.cc
+    port: 2096
+    uuid: 1937043a-c10e-4dca-b754-2ffcfd9cb376
     udp: true
-    flow: xtls-rprx-vision
     tls: true
-    reality-opts:
-      public-key: Q-OYallTb8qaXMzd1HdKCzMzYajbdvQ980tFLZioPRU
-      short-id: "510a5f04494703"
-    servername: apple.com
+    servername: nats.666014.xyz
     client-fingerprint: chrome
-
-  # 6. 洛杉矶 xhttp (VLESS + XHTTP + REALITY + PQ/ML-KEM)
-  - name: "洛杉矶 xhttp"
-    type: vless
-    server: dmit.666014.xyz
-    port: 48366
-    uuid: 5c120388-0af8-4e80-8f90-908f8e894c63
-    udp: true
-    flow: xtls-rprx-vision
-    network: xhttp
-    xhttp-opts:
-      mode: auto
-      path: /
-      extra:
-        mode: auto
-        xPaddingBytes: "100-1000"
-    tls: true
-    reality-opts:
-      public-key: wyYvI2wS6f6EOhwO5ihNnWr7-YbFbXp4faIzZbUvfiY
-      short-id: "bf5c0f39ca39f4a6"
-    servername: aws.amazon.com
-    client-fingerprint: chrome
-    encryption: mlkem768x25519plus.native.0rtt.HDQeywqq3m5fressQs6k6vuDUKaIcutnoBDDzflwkWU
-
-  # 7. 洛杉矶 rn2s (VLESS + WS + TLS / Cloudflare CDN)
-  - name: "洛杉矶 rn2s"
-    type: vless
-    server: yx1.frankgo.eu.cc
-    port: 2053
-    uuid: dad02cb7-7dad-4a42-abd6-6b2d9790528c
-    udp: true
-    tls: true
-    servername: sui.666014.xyz
+    alpn:
+      - http/1.1
     network: ws
     ws-opts:
-      path: "/rn2"
+      path: "/afeacebgvs"
       headers:
-        Host: argorn2.666014.xyz
+        Host: nats.666014.xyz
+
+  # 5. 洛杉矶 RN2 (VLESS + WS + TLS)
+  - name: "洛杉矶 RN2"
+    type: vless
+    server: cmcc.csgo00.eu.cc
+    port: 2053
+    uuid: 27241e9d-a574-459a-905e-edd0da8d57d9
+    udp: true
+    tls: true
+    servername: 3xui.666014.xyz
+    alpn:
+      - http/1.1
+    network: ws
+    ws-opts:
+      path: "/5aa80144e02b"
+      headers:
+        Host: 3xui.666014.xyz
+
+  # 6. 洛杉矶 tuic (TUIC v5)
+  - name: "洛杉矶 tuic"
+    type: tuic
+    server: 3xui.666014.xyz
+    port: 39904
+    uuid: 247ac093-1ea9-4aa9-a308-41c15b695608
+    password: 3be92d3c56044fbeb0e1b86de64f0153
+    sni: 3xui.666014.xyz
+    alpn:
+      - h3
+      - spdy/3.1
+    congestion-controller: bbr
+    udp-relay-mode: native
+
+  # 7. 洛杉矶 RN3 (VLESS + WS + TLS)
+  - name: "洛杉矶 RN3"
+    type: vless
+    server: 104.18.39.209
+    port: 2053
+    uuid: fedca3fb-0bb1-4b74-8f2b-8e06fc401bff
+    udp: true
+    tls: true
+    servername: dc03.666014.xyz
+    alpn:
+      - http/1.1
+    network: ws
+    ws-opts:
+      path: "/e52d5178af22"
+      headers:
+        Host: dc03.666014.xyz
 
   # 8. 德国 EU (VLESS + WS + TLS)
   - name: "德国 EU"
     type: vless
-    server: 104.18.39.209
-    port: 2096
-    uuid: 6a50fe55-f703-45ea-a813-d6bd9d075614
+    server: cmcc.csgo00.eu.cc
+    port: 2083
+    uuid: 405bfc54-3c7a-4b13-9544-66d20a3e2bf2
     udp: true
     tls: true
     servername: eus.666014.xyz
+    client-fingerprint: chrome
+    alpn:
+      - http/1.1
     network: ws
     ws-opts:
-      path: "/"
+      path: "/agrhdyjdas"
       headers:
         Host: eus.666014.xyz
