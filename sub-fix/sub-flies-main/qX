@@ -5,4 +5,5 @@ vless://1937043a-c10e-4dca-b754-2ffcfd9cb376@cmcc.csgo00.eu.cc:2096?encryption=n
 hysteria2=3xui.666014.xyz:36425, password=93c87369a80549688a81353b555b9ff4, salamander-password=6j0tzf28qlqyat5g, tls-host=www.bing.com, tls-verification=false, udp-relay=true, tag=洛杉矶 RN2 HY
 vless://27241e9d-a574-459a-905e-edd0da8d57d9@104.18.39.209:2053?encryption=none&security=tls&sni=3xui.666014.xyz&alpn=http%2F1.1&type=ws&host=3xui.666014.xyz&path=%2F5aa80144e02b#%E6%B4%9B%E6%9D%89%E7%9F%B6%20RN2
 vless://fedca3fb-0bb1-4b74-8f2b-8e06fc401bff@104.18.39.209:2053?encryption=none&security=tls&sni=dc03.666014.xyz&alpn=http%2F1.1&type=ws&host=dc03.666014.xyz&path=%2Fe52d5178af22#%E6%B4%9B%E6%9D%89%E7%9F%B6%20RN3
+hysteria2://58xxy4eczyzk26o3@dc03.666014.xyz:20217?sni=www.bing.com&insecure=1&obfs=salamander&obfs-password=cayb7subbmjy8t7k#%E6%B4%9B%E6%9D%89%E7%9F%B6%20RN3%20HY
 vless://405bfc54-3c7a-4b13-9544-66d20a3e2bf2@cmcc.csgo00.eu.cc:2083?encryption=none&security=tls&sni=eus.666014.xyz&fp=chrome&alpn=http%2F1.1&type=ws&host=eus.666014.xyz&path=%2Fagrhdyjdas#%E5%BE%B7%E5%9B%BD%20EU
