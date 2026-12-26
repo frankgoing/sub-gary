@@ -1,9 +1,143 @@
-vless://79a95971-a99c-4f4c-b2c8-d67bafc09a5b@cmcc.csgo00.eu.cc:8443?encryption=none&security=tls&sni=hk.frankgoing.dpdns.org&fp=random&type=ws&host=hk.frankgoing.dpdns.org&path=%2F%3Fed%3D2560#%E9%A6%99%E6%B8%AF%20GT
-vless://c8448c09-b9e6-4f88-b183-6f8c4dcd6487@104.18.39.209:2083?encryption=mlkem768x25519plus.native.0rtt.aqKfGtRG9O-53nP7U7lbweM6zlxkXyG0b1UXVeMpnQM&flow=xtls-rprx-vision&security=tls&sni=sg.666014.xyz&fp=chrome&alpn=h3&type=xhttp&host=sg.666014.xyz&path=%2F&mode=auto&extra=%7B%22mode%22%3A%22auto%22%2C%22xPaddingBytes%22%3A%22100-1000%22%7D#%E6%96%B0%E5%8A%A0%E5%9D%A1%20NAT
-vless://df799935-1c6a-4fbb-9f2c-af0d820f2338@cmcc.csgo00.eu.cc:2053?encryption=mlkem768x25519plus.native.0rtt.Tv-nqAHPBoBLJojIivtcaDrPwTN0AIGiyGhAqgLg1Eg&flow=xtls-rprx-vision&security=tls&sni=nats.666014.xyz&fp=chrome&alpn=h2%2Chttp%2F1.1&type=xhttp&host=nats.666014.xyz&path=%2FdwaFASFAS&mode=auto&extra=%7B%22mode%22%3A%22auto%22%2C%22xPaddingBytes%22%3A%22100-1000%22%7D#%E6%B4%9B%E6%9D%89%E7%9F%B6%20NAT
-vless://247ac093-1ea9-4aa9-a308-41c15b695608@cmcc.csgo00.eu.cc:2096?encryption=mlkem768x25519plus.native.0rtt.RGNXjhSLJfqm2MHNma469XrYXlfubiJBkGS4g1tJmmc&flow=xtls-rprx-vision&security=tls&sni=3xui.666014.xyz&alpn=h3&type=xhttp&host=3xui.666014.xyz&path=%2Fxhb5bd4c25cce7&mode=auto&extra=%7B%22mode%22%3A%22auto%22%2C%22xPaddingBytes%22%3A%22100-1000%22%7D#%E6%B4%9B%E6%9D%89%E7%9F%B6%20RN2
-hysteria2://93c87369a80549688a81353b555b9ff4@3xui.666014.xyz:36425?sni=www.bing.com&insecure=1&obfs=salamander&obfs-password=6j0tzf28qlqyat5g#%E6%B4%9B%E6%9D%89%E7%9F%B6%20HY2
-vless://86fbd1b0-d8cc-4691-80c7-ed63d549c43a@cmcc.csgo00.eu.cc:2083?encryption=mlkem768x25519plus.native.0rtt.b13QoITyh-BYkS7DaQneVAPJH-ZUIcY7c7bqSbxIe0M&flow=xtls-rprx-vision&security=tls&sni=dc03.666014.xyz&fp=chrome&alpn=h2%2Chttp%2F1.1&type=xhttp&host=dc03.666014.xyz&path=%2Fdgsdhhdrth&mode=auto&extra=%7B%22mode%22%3A%22auto%22%2C%22xPaddingBytes%22%3A%22100-1000%22%7D#%E6%B4%9B%E6%9D%89%E7%9F%B6%20RN3
-hysteria2://58xxy4eczyzk26o3@dc03.666014.xyz:20217?sni=www.bing.com&insecure=1&obfs=salamander&obfs-password=cayb7subbmjy8t7k#%E6%B4%9B%E6%9D%89%E7%9F%B6%20HY3
-vless://8a1bf8cf-364c-4a22-aaac-51634d8c6c7e@or.666014.xyz:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.amzn.com&fp=chrome&pbk=VwuKdtyZkOXWjslsFZpYaUWZT07b6h2Yy4Ithn0_kE4&sid=93cecf745736fe38&spx=%2Fefab1b325e08074&type=tcp&headerType=none&support-x25519mlkem768=true#%E4%BF%84%E5%8B%92%E5%86%88
-vless://5a65d741-6b7c-4085-af26-54b3c8dd0135@cmcc.csgo00.eu.cc:2053?encryption=mlkem768x25519plus.native.0rtt.4wfFcZw1r4RWOARPmgRw0O7qCPQl3w4ba5Q4LLEXXHo&flow=xtls-rprx-vision&security=tls&sni=eus.666014.xyz&fp=chrome&alpn=h3&type=xhttp&host=eus.666014.xyz&path=%2Fdsghtfsdrgs&mode=auto&extra=%7B%22mode%22%3A%22auto%22%2C%22xPaddingBytes%22%3A%22100-1000%22%7D#%E5%BE%B7%E5%9B%BD%20EU
+proxies:
+- name: 香港 GT
+  type: vless
+  server: cmcc.csgo00.eu.cc
+  port: 8443
+  uuid: 79a95971-a99c-4f4c-b2c8-d67bafc09a5b
+  udp: true
+  tls: true
+  sni: hk.frankgoing.dpdns.org
+  client-fingerprint: random
+  network: ws
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: hk.frankgoing.dpdns.org
+- name: 新加坡 NAT
+  type: vless
+  server: 104.18.39.209
+  port: 2083
+  uuid: c8448c09-b9e6-4f88-b183-6f8c4dcd6487
+  udp: true
+  encryption: mlkem768x25519plus.native.0rtt.aqKfGtRG9O-53nP7U7lbweM6zlxkXyG0b1UXVeMpnQM
+  flow: xtls-rprx-vision
+  tls: true
+  sni: sg.666014.xyz
+  client-fingerprint: chrome
+  alpn:
+  - h3
+  network: xhttp
+  xhttp-opts:
+    mode: auto
+    path: /
+    host: sg.666014.xyz
+    x-padding-bytes: 100-1000
+- name: 洛杉矶 NAT
+  type: vless
+  server: cmcc.csgo00.eu.cc
+  port: 2053
+  uuid: df799935-1c6a-4fbb-9f2c-af0d820f2338
+  udp: true
+  encryption: mlkem768x25519plus.native.0rtt.Tv-nqAHPBoBLJojIivtcaDrPwTN0AIGiyGhAqgLg1Eg
+  flow: xtls-rprx-vision
+  tls: true
+  sni: nats.666014.xyz
+  client-fingerprint: chrome
+  alpn:
+  - h2
+  - http/1.1
+  network: xhttp
+  xhttp-opts:
+    mode: auto
+    path: /dwaFASFAS
+    host: nats.666014.xyz
+    x-padding-bytes: 100-1000
+- name: 洛杉矶 RN2
+  type: vless
+  server: cmcc.csgo00.eu.cc
+  port: 2096
+  uuid: 247ac093-1ea9-4aa9-a308-41c15b695608
+  udp: true
+  encryption: mlkem768x25519plus.native.0rtt.RGNXjhSLJfqm2MHNma469XrYXlfubiJBkGS4g1tJmmc
+  flow: xtls-rprx-vision
+  tls: true
+  sni: 3xui.666014.xyz
+  alpn:
+  - h3
+  network: xhttp
+  xhttp-opts:
+    mode: auto
+    path: /xhb5bd4c25cce7
+    host: 3xui.666014.xyz
+    x-padding-bytes: 100-1000
+- name: 洛杉矶 HY2
+  type: hysteria2
+  server: 3xui.666014.xyz
+  port: 36425
+  password: 93c87369a80549688a81353b555b9ff4
+  sni: www.bing.com
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: 6j0tzf28qlqyat5g
+- name: 洛杉矶 RN3
+  type: vless
+  server: cmcc.csgo00.eu.cc
+  port: 2083
+  uuid: 86fbd1b0-d8cc-4691-80c7-ed63d549c43a
+  udp: true
+  encryption: mlkem768x25519plus.native.0rtt.b13QoITyh-BYkS7DaQneVAPJH-ZUIcY7c7bqSbxIe0M
+  flow: xtls-rprx-vision
+  tls: true
+  sni: dc03.666014.xyz
+  client-fingerprint: chrome
+  alpn:
+  - h2
+  - http/1.1
+  network: xhttp
+  xhttp-opts:
+    mode: auto
+    path: /dgsdhhdrth
+    host: dc03.666014.xyz
+    x-padding-bytes: 100-1000
+- name: 洛杉矶 HY3
+  type: hysteria2
+  server: dc03.666014.xyz
+  port: 20217
+  password: 58xxy4eczyzk26o3
+  sni: www.bing.com
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: cayb7subbmjy8t7k
+- name: 俄勒冈
+  type: vless
+  server: or.666014.xyz
+  port: 443
+  uuid: 8a1bf8cf-364c-4a22-aaac-51634d8c6c7e
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  sni: www.amzn.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: VwuKdtyZkOXWjslsFZpYaUWZT07b6h2Yy4Ithn0_kE4
+    short-id: 93cecf745736fe38
+    support-x25519mlkem768: true
+- name: 德国 EU
+  type: vless
+  server: cmcc.csgo00.eu.cc
+  port: 2053
+  uuid: 5a65d741-6b7c-4085-af26-54b3c8dd0135
+  udp: true
+  encryption: mlkem768x25519plus.native.0rtt.4wfFcZw1r4RWOARPmgRw0O7qCPQl3w4ba5Q4LLEXXHo
+  flow: xtls-rprx-vision
+  tls: true
+  sni: eus.666014.xyz
+  client-fingerprint: chrome
+  alpn:
+  - h3
+  network: xhttp
+  xhttp-opts:
+    mode: auto
+    path: /dsghtfsdrgs
+    host: eus.666014.xyz
+    x-padding-bytes: 100-1000
