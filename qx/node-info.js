@@ -5,6 +5,7 @@
  * [task_local]
  * event-interaction https://raw.githubusercontent.com/frankgoing/sub-gary/main/qx/node-info.js, tag=节点全能检测, img-url=shield.lefthalf.filled.system, enabled=true
  */
+var $persistentStore={read:function(k){try{return $prefs.valueForKey(k);}catch(e){return null;}},write:function(v,k){try{return $prefs.setValueForKey(v,k);}catch(e){return false;}}};
 function __part(fn){return new Promise(function(resolve){var done=false;function finish(v){if(!done){done=true;resolve(v&&v.htmlMessage?v.htmlMessage:"<div>"+((v&&v.content)||"无结果")+"</div>");}}setTimeout(function(){finish({content:"⏱️ 该部分检测超时"});},45000);try{fn(finish);}catch(e){finish({content:"检测异常: "+e});}});}
 function __IPfengxian($done){
 /**
