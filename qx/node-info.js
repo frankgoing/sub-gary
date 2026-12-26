@@ -239,14 +239,14 @@ async function googleRisk() {
   };
   const item = (name, v) => {
     const n = norm(v);
-    return `<div style="margin:14px 0 0"><span>${n.good ? "✅" : "❌"}</span> <b>${esc(name)}</b>&nbsp; <span style="color:${n.good ? "#0a9d6c" : "#e5484d"}">${esc(n.label)}</span>` +
-      `<div style="color:#8a8a8e;font-size:13px;margin:3px 0 0 28px">${esc(n.sub)}</div></div>`;
+    return `<div style="margin:12px 0 0;font-size:15px"><span>${n.good ? "✅" : "❌"}</span> <b>${esc(name)}</b>&nbsp; <span style="color:${n.good ? "#0a9d6c" : "#e5484d"}">${esc(n.label)}</span>` +
+      `<div style="color:#8a8a8e;font-size:12px;margin:2px 0 0 28px">${esc(n.sub)}</div></div>`;
   };
-  const sec = (icon, t) => `<div style="color:#0a84ff;font-weight:700;margin:22px 0 2px">${icon} ${t}</div>`;
+  const sec = (icon, t) => `<div style="color:#0a84ff;font-weight:700;margin:20px 0 2px;font-size:16px">${icon} ${t}</div>`;
   const row = (icon, k, v) => (v === undefined || v === "" || v === null) ? "" :
     `<div style="margin:8px 0 0">${icon} <span style="color:#8a8a8e">${esc(k)}</span>&nbsp; <b>${esc(v)}</b></div>`;
-  let h = `<div style="font-family:-apple-system;font-size:16px;line-height:1.45;padding:2px">`;
-  h += `<div style="color:#8a8a8e;font-size:14px;line-height:1.6">出口IP · ${esc(info.出口IP)} · ${esc(cc)} · ${esc(info.地区 || "")}<br>归属地 · ${esc([info.国家, info.地区, info.城市].filter(Boolean).join(" · "))}</div>`;
+  let h = `<div style="font-family:-apple-system;font-size:15px;line-height:1.5;padding:2px">`;
+  h += `<div style="background:rgba(10,132,255,.12);border-radius:12px;padding:10px 12px;margin:4px 0 2px"><div style="color:#8a8a8e;font-size:12px">🌐 出口 IP</div><div style="font-size:22px;font-weight:800;color:#0a84ff;letter-spacing:.5px">${esc(info.出口IP)}</div><div style="font-size:13px;margin-top:2px">📍 ${esc([info.国家, info.地区, info.城市].filter(Boolean).join(" · "))} ${cc ? "[" + cc + "]" : ""}</div></div>`;
   h += sec("🌐","出口信息");
   h += row("🔢","IPv6", info.IPv6) + row("✉️","邮编", info.邮编) + row("📍","坐标", info.坐标) + row("🕐","时区", info.时区);
   h += row("🏢","运营商", info.运营商ISP) + row("🏛️","组织", info.组织Org) + row("🛣️","ASN", info.ASN);
