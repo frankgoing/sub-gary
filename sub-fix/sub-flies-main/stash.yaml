@@ -115,7 +115,6 @@ proxies:
   uuid: 8a1bf8cf-364c-4a22-aaac-51634d8c6c7e
   udp: true
   flow: xtls-rprx-vision
-  tls: true
   sni: www.amzn.com
   client-fingerprint: chrome
   reality-opts:
