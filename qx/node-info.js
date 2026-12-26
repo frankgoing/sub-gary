@@ -242,29 +242,29 @@ async function googleRisk() {
     return `<div style="margin:14px 0 0"><span>${n.good ? "✅" : "❌"}</span> <b>${esc(name)}</b>&nbsp; <span style="color:${n.good ? "#0a9d6c" : "#e5484d"}">${esc(n.label)}</span>` +
       `<div style="color:#8a8a8e;font-size:13px;margin:3px 0 0 28px">${esc(n.sub)}</div></div>`;
   };
-  const sec = (t) => `<div style="color:#0a84ff;font-weight:700;margin:22px 0 2px">▎${t}</div>`;
-  const row = (k, v) => (v === undefined || v === "" || v === null) ? "" :
-    `<div style="margin:8px 0 0"><span style="color:#8a8a8e">${esc(k)}</span>&nbsp; <b>${esc(v)}</b></div>`;
+  const sec = (icon, t) => `<div style="color:#0a84ff;font-weight:700;margin:22px 0 2px">${icon} ${t}</div>`;
+  const row = (icon, k, v) => (v === undefined || v === "" || v === null) ? "" :
+    `<div style="margin:8px 0 0">${icon} <span style="color:#8a8a8e">${esc(k)}</span>&nbsp; <b>${esc(v)}</b></div>`;
   let h = `<div style="font-family:-apple-system;font-size:16px;line-height:1.45;padding:2px">`;
   h += `<div style="color:#8a8a8e;font-size:14px;line-height:1.6">出口IP · ${esc(info.出口IP)} · ${esc(cc)} · ${esc(info.地区 || "")}<br>归属地 · ${esc([info.国家, info.地区, info.城市].filter(Boolean).join(" · "))}</div>`;
-  h += sec("出口信息");
-  h += row("IPv6", info.IPv6) + row("邮编", info.邮编) + row("坐标", info.坐标) + row("时区", info.时区);
-  h += row("运营商", info.运营商ISP) + row("组织", info.组织Org) + row("ASN", info.ASN);
-  h += row("IP 类型", info.机房IP ? "机房 IP" : "住宅/其他") + row("反向 DNS", info.反向DNS);
-  h += sec("风险情况");
-  h += row("风险分", r.风险分) + row("欺诈分", r.欺诈分);
-  h += row("VPN / Tor / 代理", [r.VPN, r.Tor, r.代理].map(x => x ? "是" : "否").join(" / "));
-  h += row("DNS 服务器", dl.DNS服务器 + "（" + dl.DNS归属 + "）");
-  h += row("IP 黑名单", Object.keys(bl).map(k => k + " " + bl[k]).join(" / "));
+  h += sec("🌐","出口信息");
+  h += row("🔢","IPv6", info.IPv6) + row("✉️","邮编", info.邮编) + row("📍","坐标", info.坐标) + row("🕐","时区", info.时区);
+  h += row("🏢","运营商", info.运营商ISP) + row("🏛️","组织", info.组织Org) + row("🛣️","ASN", info.ASN);
+  h += row("🏷️","IP 类型", info.机房IP ? "机房 IP" : "住宅/其他") + row("↩️","反向 DNS", info.反向DNS);
+  h += sec("🛡️","风险情况");
+  h += row("📊","风险分", r.风险分) + row("🎭","欺诈分", r.欺诈分);
+  h += row("🕵️","VPN / Tor / 代理", [r.VPN, r.Tor, r.代理].map(x => x ? "是" : "否").join(" / "));
+  h += row("🧭","DNS 服务器", dl.DNS服务器 + "（" + dl.DNS归属 + "）");
+  h += row("🚫","IP 黑名单", Object.keys(bl).map(k => k + " " + bl[k]).join(" / "));
   h += item("Google 风控", gr.Google搜索);
-  h += sec("IP解锁详情");
+  h += sec("🔓","IP解锁详情");
   Object.keys(u).forEach(k => h += item(k, u[k]));
-  h += sec("更多解锁");
+  h += sec("🎬","更多解锁");
   Object.keys(mu).forEach(k => h += item(k, mu[k]));
-  h += sec("延迟测试");
-  Object.keys(lat).forEach(k => h += row(k, lat[k]));
-  h += sec("下载测速");
-  h += row("速度", sp.下载) + row("用时", sp.用时);
+  h += sec("⏱️","延迟测试");
+  Object.keys(lat).forEach(k => h += row("📶", k, lat[k]));
+  h += sec("🚀","下载测速");
+  h += row("⬇️","速度", sp.下载) + row("⌛","用时", sp.用时);
   h += `</div>`;
   console.log(h);
   $done({ title: "节点解锁检测", htmlMessage: h });
