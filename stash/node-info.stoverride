@@ -1,0 +1,12 @@
+name: 节点信息测试
+desc: 长按节点查看详情时，通过该节点测试出口IP、归属地、运营商、解锁与风险
+tiles:
+  - name: node-info
+    title: 节点信息
+    content: 长按节点测试
+    icon: network
+    collapsed: true
+script-providers:
+  node-info:
+    url: https://raw.githubusercontent.com/frankgoing/sub-gary/main/stash/node-info.js
+    interval: 86400
