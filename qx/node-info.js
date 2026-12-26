@@ -11,7 +11,8 @@ const UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/6
 
 function get(url, headers) {
   const start = Date.now();
-  return $task.fetch({ url, method: "GET", headers: Object.assign({ "User-Agent": UA }, headers || {}), timeout: 10 }).then(resp => ({
+  const nodeTag = (typeof $environment !== "undefined" && $environment.params) ? $environment.params : undefined;
+  return $task.fetch({ url, method: "GET", opts: nodeTag ? { policy: nodeTag } : {}, headers: Object.assign({ "User-Agent": UA }, headers || {}), timeout: 10 }).then(resp => ({
     err: null, status: resp.statusCode, headers: resp.headers || {}, body: resp.body || "", ms: Date.now() - start
   })).catch(e => ({ err: String(e), status: 0, headers: {}, body: "", ms: Date.now() - start }));
 }
@@ -246,7 +247,7 @@ async function googleRisk() {
   const row = (icon, k, v) => (v === undefined || v === "" || v === null) ? "" :
     `<div style="margin:8px 0 0">${icon} <span style="color:#8a8a8e">${esc(k)}</span>&nbsp; <b>${esc(v)}</b></div>`;
   let h = `<div style="font-family:-apple-system;font-size:15px;line-height:1.5;padding:2px">`;
-  h += `<div style="background:rgba(10,132,255,.12);border-radius:12px;padding:10px 12px;margin:4px 0 2px"><div style="color:#8a8a8e;font-size:12px">🌐 出口 IP</div><div style="font-size:22px;font-weight:800;color:#0a84ff;letter-spacing:.5px">${esc(info.出口IP)}</div><div style="font-size:13px;margin-top:2px">📍 ${esc([info.国家, info.地区, info.城市].filter(Boolean).join(" · "))} ${cc ? "[" + cc + "]" : ""}</div></div>`;
+  h += `<div style="background:rgba(10,132,255,.12);border-radius:12px;padding:10px 12px;margin:4px 0 2px"><div style="color:#8a8a8e;font-size:12px">🌐 出口 IP${(typeof $environment !== "undefined" && $environment.params) ? " · 节点 " + esc($environment.params) : ""}</div><div style="font-size:22px;font-weight:800;color:#0a84ff;letter-spacing:.5px">${esc(info.出口IP)}</div><div style="font-size:13px;margin-top:2px">📍 ${esc([info.国家, info.地区, info.城市].filter(Boolean).join(" · "))} ${cc ? "[" + cc + "]" : ""}</div></div>`;
   h += sec("🌐","出口信息");
   h += row("🔢","IPv6", info.IPv6) + row("✉️","邮编", info.邮编) + row("📍","坐标", info.坐标) + row("🕐","时区", info.时区);
   h += row("🏢","运营商", info.运营商ISP) + row("🏛️","组织", info.组织Org) + row("🛣️","ASN", info.ASN);
