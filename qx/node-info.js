@@ -106,7 +106,9 @@ async function unlock() {
     },
     DisneyPlus: async () => {
       const r = await get("https://www.disneyplus.com/");
-      return r.body.includes("not available") || r.body.includes("unavailable") ? "未解锁" : "状态" + r.status;
+      const m = r.body.match(/inSupportedLocation\s*[:=]\s*(true|false)/);
+      if (m) return m[1] === "true" ? "解锁" : "未解锁";
+      return r.body.includes("not available") ? "未解锁" : "状态" + r.status;
     },
     Spotify: async () => {
       const r = await get("https://www.spotify.com/");
@@ -206,7 +208,7 @@ async function moreUnlock() {
     DMM: "https://www.dmm.com/", U_NEXT: "https://video.unext.jp/", Niconico: "https://www.nicovideo.jp/",
     Copilot: "https://copilot.microsoft.com/", Perplexity: "https://www.perplexity.ai/", Grok: "https://grok.com/",
     Steam: "https://store.steampowered.com/", PlayStation: "https://www.playstation.com/", Xbox: "https://www.xbox.com/",
-    PayPal: "https://www.paypal.com/", Apple官网: "https://www.apple.com/", DockerHub: "https://hub.docker.com/",
+    PayPal: "https://www.paypal.com/", Apple官网: "https://www.apple.com/", DockerHub: "https://hub.docker.com/", Reddit: "https://www.reddit.com/", Talkatone: "https://www.talkatone.com/",
   };
   const out = {};
   await Promise.all(Object.keys(tests).map(async (n) => {
@@ -228,21 +230,27 @@ async function googleRisk() {
   const [r, u, dl, bl, lat, sp, mu, gr] = await Promise.all([risk(info.出口IP), unlock(), dnsLeak(), blacklist(info.出口IP), latency(), speed(), moreUnlock(), googleRisk()]);
   const report = { 节点信息: info, 风险情况: r, DNS泄漏检测: dl, IP黑名单: bl, Google风控: gr, 解锁情况: u, 更多解锁: mu, 延迟测试: lat, 下载测速: sp };
   const esc = (s) => String(s === undefined || s === null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
-  const ok = (v) => !/未解锁|不可用|状态(0|4|5)|错误|触发|疑似/.test(String(v));
-  const item = (name, v, sub) => {
-    const good = ok(v);
-    return `<div style="margin:10px 0"><span style="font-size:17px">${good ? "✅" : "❌"}</span> <b style="font-size:17px">${esc(name)}</b> <span style="color:${good ? "#0a9d6c" : "#e5484d"};font-size:17px">${esc(v)}</span>` +
-      (sub ? `<div style="color:#8a8a8e;font-size:13px;margin:2px 0 0 30px">${esc(sub)}</div>` : "") + `</div>`;
+  const cc = (info.国家 === "美国" ? "US" : info.国家 === "香港" ? "HK" : info.国家 === "日本" ? "JP" : info.国家 === "新加坡" ? "SG" : info.国家 === "台湾" ? "TW" : info.国家 === "德国" ? "DE" : "");
+  const norm = (v) => {
+    v = String(v);
+    const region = (v.match(/地区([A-Z]{2})/) || v.match(/loc=([A-Z]{2})/) || [])[1] || cc;
+    if (/未解锁|不可用|状态(0|4|5)|错误|疑似|触发/.test(v)) return { good:false, label:"不可用" + (region ? " · [" + region + "]" : ""), sub:v.replace(/状态/, "HTTP ") };
+    return { good:true, label:"解锁" + (region ? " · [" + region + "]" : ""), sub:/状态200/.test(v) ? "HTTP 200" : v };
   };
-  const sec = (t) => `<div style="color:#0a84ff;font-weight:700;font-size:17px;margin:18px 0 4px">▎${t}</div>`;
+  const item = (name, v) => {
+    const n = norm(v);
+    return `<div style="margin:14px 0 0"><span>${n.good ? "✅" : "❌"}</span> <b>${esc(name)}</b>&nbsp; <span style="color:${n.good ? "#0a9d6c" : "#e5484d"}">${esc(n.label)}</span>` +
+      `<div style="color:#8a8a8e;font-size:13px;margin:3px 0 0 28px">${esc(n.sub)}</div></div>`;
+  };
+  const sec = (t) => `<div style="color:#0a84ff;font-weight:700;margin:22px 0 2px">▎${t}</div>`;
   const row = (k, v) => (v === undefined || v === "" || v === null) ? "" :
-    `<div style="margin:6px 0"><span style="color:#8a8a8e">${esc(k)}</span> <b>${esc(v)}</b></div>`;
-  let h = `<div style="font-family:-apple-system;padding:4px 2px">`;
-  h += `<div style="color:#8a8a8e;font-size:14px">出口IP · ${esc(info.出口IP)} · ${esc([info.国家, info.地区, info.城市].filter(Boolean).join(" · "))}</div>`;
+    `<div style="margin:8px 0 0"><span style="color:#8a8a8e">${esc(k)}</span>&nbsp; <b>${esc(v)}</b></div>`;
+  let h = `<div style="font-family:-apple-system;font-size:16px;line-height:1.45;padding:2px">`;
+  h += `<div style="color:#8a8a8e;font-size:14px;line-height:1.6">出口IP · ${esc(info.出口IP)} · ${esc(cc)} · ${esc(info.地区 || "")}<br>归属地 · ${esc([info.国家, info.地区, info.城市].filter(Boolean).join(" · "))}</div>`;
   h += sec("出口信息");
   h += row("IPv6", info.IPv6) + row("邮编", info.邮编) + row("坐标", info.坐标) + row("时区", info.时区);
   h += row("运营商", info.运营商ISP) + row("组织", info.组织Org) + row("ASN", info.ASN);
-  h += row("IP 类型", info.机房IP ? "机房 IP" : "住宅/其他");
+  h += row("IP 类型", info.机房IP ? "机房 IP" : "住宅/其他") + row("反向 DNS", info.反向DNS);
   h += sec("风险情况");
   h += row("风险分", r.风险分) + row("欺诈分", r.欺诈分);
   h += row("VPN / Tor / 代理", [r.VPN, r.Tor, r.代理].map(x => x ? "是" : "否").join(" / "));
