@@ -109,6 +109,7 @@ async function unlock() {
     },
     Gemini: async () => {
       const r = await get("https://gemini.google.com/");
+      if (/not available|isn't available|unsupported/i.test(r.body)) return "未解锁(地区不支持)";
       return r.status === 200 ? "可用" : "状态" + r.status;
     },
     DisneyPlus: async () => {
@@ -129,11 +130,14 @@ async function unlock() {
     },
     PrimeVideo: async () => {
       const r = await get("https://www.primevideo.com/");
-      return "状态" + r.status;
+      const m = r.body.match(/currentTerritory["']?\s*[:=]\s*["']([A-Z]{2})/) || r.body.match(/"territory":"([A-Z]{2})"/);
+      return m ? "解锁 地区" + m[1] : "状态" + r.status;
     },
     HBO_Max: async () => {
       const r = await get("https://www.max.com/");
-      return "状态" + r.status;
+      if (/not available in your|unavailable/i.test(r.body.slice(0,8000))) return "未解锁";
+      const m = r.body.match(/"countryCode":"([A-Z]{2})"/) || r.body.match(/max\.com\/([a-z]{2})\//);
+      return r.status === 200 ? "可用" + (m ? " 地区" + m[1].toUpperCase() : "") : "状态" + r.status;
     },
     Bahamut动画疯: async () => {
       const r = await get("https://ani.gamer.com.tw/ajax/token.php");
@@ -141,8 +145,10 @@ async function unlock() {
       return j && j.sn ? "解锁" : "未解锁";
     },
     Abema: async () => {
-      const r = await get("https://abema.tv/");
-      return r.body.includes("not available") ? "未解锁" : "状态" + r.status;
+      const r = await get("https://api.abema.io/v1/ip/check");
+      const j = json(r);
+      if (j && j.isoCountryCode) return j.isoCountryCode === "JP" ? "解锁 地区JP" : "未解锁(地区" + j.isoCountryCode + ")";
+      return "状态" + r.status;
     },
     Bilibili港澳台: async () => {
       const r = await get("https://api.bilibili.com/pgc/player/web/playurl?avid=18281381&cid=29892777&qn=0&type=&otype=json&ep_id=183799&fourk=1");
@@ -208,21 +214,37 @@ async function speed() {
 }
 
 async function moreUnlock(info) {
+  // expect: 服务支持的国家(中文名), null=多国; blocked: 页面地区拦截文案
   const tests = {
-    Hulu: "https://www.hulu.com/", Peacock: "https://www.peacocktv.com/", ParamountPlus: "https://www.paramountplus.com/",
-    BBC_iPlayer: "https://www.bbc.co.uk/iplayer", Crunchyroll: "https://www.crunchyroll.com/", DAZN: "https://www.dazn.com/",
-    ESPN: "https://www.espn.com/", TVB: "https://www.tvb.com/", Viu: "https://www.viu.com/",
-    DMM: "https://www.dmm.com/", U_NEXT: "https://video.unext.jp/", Niconico: "https://www.nicovideo.jp/",
-    Copilot: "https://copilot.microsoft.com/", Perplexity: "https://www.perplexity.ai/", Grok: "https://grok.com/",
-    Steam: "https://store.steampowered.com/", PlayStation: "https://www.playstation.com/", Xbox: "https://www.xbox.com/",
-    PayPal: "https://www.paypal.com/", Apple官网: "https://www.apple.com/", DockerHub: "https://hub.docker.com/", Reddit: "https://www.reddit.com/",
+    Hulu: ["https://www.hulu.com/", ["美国"]], Peacock: ["https://www.peacocktv.com/", ["美国"]],
+    ParamountPlus: ["https://www.paramountplus.com/", null], BBC_iPlayer: ["https://www.bbc.co.uk/iplayer", ["英国"]],
+    Crunchyroll: ["https://www.crunchyroll.com/", null], DAZN: ["https://www.dazn.com/", null],
+    ESPN: ["https://www.espn.com/", null], TVB: ["https://www.tvb.com/", ["香港"]], Viu: ["https://www.viu.com/", null],
+    DMM: ["https://www.dmm.com/", ["日本"]], U_NEXT: ["https://video.unext.jp/", ["日本"]],
+    Niconico: ["https://www.nicovideo.jp/", ["日本"]], Copilot: ["https://copilot.microsoft.com/", null],
+    Perplexity: ["https://www.perplexity.ai/", null], Grok: ["https://grok.com/", null],
+    Steam: ["https://store.steampowered.com/", null], PlayStation: ["https://www.playstation.com/", null],
+    Xbox: ["https://www.xbox.com/", null], PayPal: ["https://www.paypal.com/", null],
+    Apple官网: ["https://www.apple.com/", null], DockerHub: ["https://hub.docker.com/", null],
+    Reddit: ["https://www.reddit.com/", null],
   };
   const out = {};
   await Promise.all(Object.keys(tests).map(async (n) => {
-    const r = await get(tests[n]);
-    const blocked = /not available|unavailable in your|geo|地区|not supported/i.test(r.body.slice(0, 5000));
-    out[n] = "状态" + r.status + (blocked ? " 疑似地区限制" : "");
+    const [url, expect] = tests[n];
+    const r = await get(url);
+    const body = r.body.slice(0, 8000);
+    const blocked = /not available in your|unavailable in your|not supported in your|geo.?block|outside (the )?(united states|uk|japan)|お住まいの地域|海外からは|地区限制|not available in this/i.test(body);
+    if (r.status === 403 || r.status === 451) out[n] = "未解锁(HTTP " + r.status + " 机房IP常被拦)";
+    else if (blocked) out[n] = "未解锁(页面地区拦截)";
+    else if (expect && info && !expect.includes(info.国家)) out[n] = "未解锁(需" + expect.join("/") + "IP, 当前" + info.国家 + ")";
+    else if (r.status === 200 && expect) out[n] = "解锁(地区符合)";
+    else if (r.status === 200) out[n] = "仅连通(未验证地区)";
+    else out[n] = "状态" + r.status;
   }));
+  const usca = info && (info.国家 === "美国" || info.国家 === "加拿大");
+  if (!usca) out.Talkatone = "未解锁(非美加IP)";
+  else if (info.机房IP || info.代理标记) out.Talkatone = "未解锁(机房IP风控段 " + (info.ASN || "") + ")";
+  else out.Talkatone = "可用(住宅IP)";
   return out;
 }
 
@@ -241,12 +263,13 @@ async function googleRisk() {
   const norm = (v) => {
     v = String(v);
     const region = (v.match(/地区([A-Z]{2})/) || v.match(/loc=([A-Z]{2})/) || [])[1] || cc;
+    if (/仅连通/.test(v)) return { good:false, warn:true, label:"仅连通 · [" + region + "]", sub:"页面可打开, 未验证地区解锁" };
     if (/未解锁|不可用|状态(0|4|5)|错误|疑似|触发/.test(v)) return { good:false, label:"不可用" + (region ? " · [" + region + "]" : ""), sub:v.replace(/状态/, "HTTP ") };
     return { good:true, label:"解锁" + (region ? " · [" + region + "]" : ""), sub:/状态200/.test(v) ? "HTTP 200" : v };
   };
   const item = (name, v) => {
     const n = norm(v);
-    return `<div style="margin:12px 0 0;font-size:15px"><span>${n.good ? "✅" : "❌"}</span> <b>${esc(name)}</b>&nbsp; <span style="color:${n.good ? "#0a9d6c" : "#e5484d"}">${esc(n.label)}</span>` +
+    return `<div style="margin:12px 0 0;font-size:15px"><span>${n.good ? "✅" : n.warn ? "⚠️" : "❌"}</span> <b>${esc(name)}</b>&nbsp; <span style="color:${n.good ? "#0a9d6c" : n.warn ? "#e8930c" : "#e5484d"}">${esc(n.label)}</span>` +
       `<div style="color:#8a8a8e;font-size:12px;margin:2px 0 0 28px">${esc(n.sub)}</div></div>`;
   };
   const sec = (icon, t) => `<div style="color:#0a84ff;font-weight:700;margin:20px 0 2px;font-size:16px">${icon} ${t}</div>`;
