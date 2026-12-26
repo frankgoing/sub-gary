@@ -50,9 +50,14 @@ async function ipInfo() {
 }
 
 async function ipv6() {
-  const r = await get("https://api64.ipify.org?format=json");
-  const j = json(r);
-  return j && j.ip.includes(":") ? j.ip : "无IPv6出口";
+  const urls = ["https://api6.ipify.org?format=json", "https://api64.ipify.org?format=json", "https://ipv6.icanhazip.com/"];
+  for (const u of urls) {
+    const r = await get(u);
+    const j = json(r);
+    const ip = (j && j.ip) || (r.body || "").trim();
+    if (ip && ip.includes(":")) return ip;
+  }
+  return "无IPv6出口";
 }
 
 async function risk(ip) {
