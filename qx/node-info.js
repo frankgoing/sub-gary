@@ -207,7 +207,7 @@ async function speed() {
   return { 下载: bytes ? (bytes * 8 / sec / 1000000).toFixed(1) + " Mbps" : "测速失败", 用时: sec.toFixed(1) + "s", 数据量: (bytes / 1000000).toFixed(1) + "MB" };
 }
 
-async function moreUnlock() {
+async function moreUnlock(info) {
   const tests = {
     Hulu: "https://www.hulu.com/", Peacock: "https://www.peacocktv.com/", ParamountPlus: "https://www.paramountplus.com/",
     BBC_iPlayer: "https://www.bbc.co.uk/iplayer", Crunchyroll: "https://www.crunchyroll.com/", DAZN: "https://www.dazn.com/",
@@ -215,7 +215,7 @@ async function moreUnlock() {
     DMM: "https://www.dmm.com/", U_NEXT: "https://video.unext.jp/", Niconico: "https://www.nicovideo.jp/",
     Copilot: "https://copilot.microsoft.com/", Perplexity: "https://www.perplexity.ai/", Grok: "https://grok.com/",
     Steam: "https://store.steampowered.com/", PlayStation: "https://www.playstation.com/", Xbox: "https://www.xbox.com/",
-    PayPal: "https://www.paypal.com/", Apple官网: "https://www.apple.com/", DockerHub: "https://hub.docker.com/", Reddit: "https://www.reddit.com/", Talkatone: "https://www.talkatone.com/",
+    PayPal: "https://www.paypal.com/", Apple官网: "https://www.apple.com/", DockerHub: "https://hub.docker.com/", Reddit: "https://www.reddit.com/",
   };
   const out = {};
   await Promise.all(Object.keys(tests).map(async (n) => {
@@ -234,7 +234,7 @@ async function googleRisk() {
 (async () => {
   const info = await ipInfo();
   info.IPv6 = await ipv6();
-  const [r, u, dl, bl, lat, sp, mu, gr] = await Promise.all([risk(info.出口IP), unlock(), dnsLeak(), blacklist(info.出口IP), latency(), speed(), moreUnlock(), googleRisk()]);
+  const [r, u, dl, bl, lat, sp, mu, gr] = await Promise.all([risk(info.出口IP), unlock(), dnsLeak(), blacklist(info.出口IP), latency(), speed(), moreUnlock(info), googleRisk()]);
   const report = { 节点信息: info, 风险情况: r, DNS泄漏检测: dl, IP黑名单: bl, Google风控: gr, 解锁情况: u, 更多解锁: mu, 延迟测试: lat, 下载测速: sp };
   const esc = (s) => String(s === undefined || s === null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
   const cc = (info.国家 === "美国" ? "US" : info.国家 === "香港" ? "HK" : info.国家 === "日本" ? "JP" : info.国家 === "新加坡" ? "SG" : info.国家 === "台湾" ? "TW" : info.国家 === "德国" ? "DE" : "");
