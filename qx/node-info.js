@@ -50,14 +50,16 @@ async function ipInfo() {
 }
 
 async function ipv6() {
-  const urls = ["https://api6.ipify.org?format=json", "https://api64.ipify.org?format=json", "https://ipv6.icanhazip.com/"];
+  const urls = ["https://api-ipv6.ip.sb/geoip", "https://v6.ident.me/", "https://api6.ipify.org?format=json", "https://ipv6.icanhazip.com/", "https://api64.ipify.org?format=json"];
+  const codes = [];
   for (const u of urls) {
     const r = await get(u);
+    codes.push(r.status || r.err || 0);
     const j = json(r);
-    const ip = (j && j.ip) || (r.body || "").trim();
+    const ip = (j && (j.ip || j.address)) || (r.body || "").trim();
     if (ip && ip.includes(":")) return ip;
   }
-  return "无IPv6出口";
+  return "无IPv6出口(探测状态 " + codes.join("/") + ")";
 }
 
 async function risk(ip) {
